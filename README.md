@@ -1,7 +1,5 @@
 # 🌟 Infinity Social Dashboard
 
-![Infinity Social Dashboard Hero](./public/readme_hero.png)
-
 A professional, state-of-the-art Social Media Dashboard built with **React 19** and **Vite**. Infinity offers a premium user experience with a focus on aesthetics, smooth interactions, and a modern dark-mode interface.
 
 ---
@@ -91,5 +89,5 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 ---
 
 <p align="center">
-  Built with ❤️ by <b>Antigravity</b>
+  Built by <b>Aagam Jain</b>
 </p>
