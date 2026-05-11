@@ -1,0 +1,315 @@
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.profile-header-image {
+  width: 100%;
+  height: 200px;
+  background-color: var(--accent-color);
+  background-image: url('https://picsum.photos/seed/header/1200/400');
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-info-container {
+  padding: 16px;
+  position: relative;
+}
+
+.profile-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: -80px; /* Pull avatar up into header */
+  margin-bottom: 12px;
+}
+
+.profile-avatar-large {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg-primary);
+  background-color: var(--bg-primary);
+}
+
+.edit-profile-btn {
+  background-color: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: var(--border-radius-full);
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 80px; /* Push button down since row was pulled up */
+}
+
+.edit-profile-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.follow-profile-btn {
+  background-color: var(--text-primary);
+  color: var(--bg-secondary);
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: var(--border-radius-full);
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-top: 80px;
+}
+
+.follow-profile-btn.following {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.profile-username {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.profile-bio {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.meta-item a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.stat-item strong {
+  color: var(--text-primary);
+}
+
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.profile-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  position: relative;
+  min-width: 80px;
+  transition: background-color 0.2s;
+}
+
+.profile-tab:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.profile-tab.active {
+  color: var(--text-primary);
+}
+
+.profile-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 4px;
+  background-color: var(--accent-color);
+  border-radius: 4px;
+}
+
+.profile-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+/* Edit Modal */
+.edit-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.edit-modal {
+  background-color: var(--bg-primary);
+  width: 90%;
+  max-width: 600px;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.edit-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-left h2 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.close-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  padding: 8px;
+}
+.close-icon-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.save-btn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 6px 16px;
+  border-radius: var(--border-radius-full);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.edit-modal-body {
+  padding-bottom: 24px;
+}
+
+.edit-cover-photo {
+  height: 120px;
+  background-color: var(--accent-color);
+  background-image: url('https://picsum.photos/seed/header/1200/400');
+  background-size: cover;
+}
+
+.edit-avatar-section {
+  position: relative;
+  padding: 0 16px;
+  margin-top: -40px;
+  margin-bottom: 20px;
+}
+
+.edit-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid var(--bg-primary);
+  background-color: var(--bg-primary);
+  object-fit: cover;
+}
+
+.edit-input-group {
+  padding: 12px 16px;
+}
+
+.edit-input-group label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.edit-input-group input,
+.edit-input-group textarea {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.edit-input-group input:focus,
+.edit-input-group textarea:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}

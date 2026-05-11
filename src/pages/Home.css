@@ -1,0 +1,16 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.posts-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.loader-container {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
